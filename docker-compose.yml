@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tabla-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tabla}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tabla_local_pass}
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tabla}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tabla-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: tabla-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - tabla-net
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: tabla-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: ${POSTGRES_USER:-tabla}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-tabla_local_pass}
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_local_pass}
+    ports:
+      - "${KEYCLOAK_PORT:-8180}:8080"
+    volumes:
+      - ./infra/keycloak/tabla-realm.json:/opt/keycloak/data/import/tabla-realm.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - tabla-net
+
+volumes:
+  postgres_data:
+
+networks:
+  tabla-net:
+    driver: bridge

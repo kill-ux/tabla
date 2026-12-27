@@ -1,0 +1,88 @@
+{
+    "realm": "tabla",
+    "enabled": true,
+    "sslRequired": "none",
+    "registrationAllowed": false,
+    "loginWithEmailAllowed": true,
+    "roles": {
+        "realm": [
+            {
+                "name": "guest",
+                "description": "Table guest scanning QR code"
+            },
+            {
+                "name": "waiter",
+                "description": "Waiter managing tables and bills"
+            },
+            {
+                "name": "kitchen",
+                "description": "Kitchen or bar station staff"
+            },
+            {
+                "name": "owner",
+                "description": "Venue owner managing menu and staff"
+            },
+            {
+                "name": "platform_admin",
+                "description": "Tabla platform administrator"
+            }
+        ]
+    },
+    "clients": [
+        {
+            "clientId": "tabla-web",
+            "enabled": true,
+            "publicClient": true,
+            "standardFlowEnabled": true,
+            "directAccessGrantsEnabled": true,
+            "redirectUris": [
+                "http://localhost:4200/*"
+            ],
+            "webOrigins": [
+                "http://localhost:4200"
+            ],
+            "protocol": "openid-connect",
+            "protocolMappers": [
+                {
+                    "name": "venue_id",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-usermodel-attribute-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "userinfo.token.claim": "true",
+                        "user.attribute": "venue_id",
+                        "id.token.claim": "true",
+                        "access.token.claim": "true",
+                        "claim.name": "venue_id",
+                        "jsonType.label": "String"
+                    }
+                }
+            ]
+        }
+    ],
+    "users": [
+        {
+            "username": "owner@demo.tabla",
+            "email": "owner@demo.tabla",
+            "firstName": "Demo",
+            "lastName": "Owner",
+            "enabled": true,
+            "emailVerified": true,
+            "attributes": {
+                "venue_id": [
+                    "11111111-1111-1111-1111-111111111111"
+                ]
+            },
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "owner123",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "owner"
+            ]
+        }
+    ]
+}
