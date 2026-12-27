@@ -1,0 +1,41 @@
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p12
+secrets/
+
+# Java / Spring Boot / Maven / Gradle
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# Terraform / Terragrunt
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+.terragrunt-cache/
+
+# IDEs and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
