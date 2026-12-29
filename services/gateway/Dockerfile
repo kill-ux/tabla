@@ -8,7 +8,7 @@ RUN ./gradlew bootJar --no-daemon -x test
 
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
-RUN addgroup -S tabla && adduser -S tabla -G tabla
+RUN apk upgrade --no-cache && addgroup -S tabla && adduser -S tabla -G tabla
 USER tabla
 COPY --from=build /app/build/libs/*.jar app.jar
 EXPOSE 8080
