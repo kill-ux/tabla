@@ -16,6 +16,8 @@ build/
 *.jar
 *.war
 *.log
+# exepte for gradle jar
+!**/gradle/wrapper/gradle-wrapper.jar
 
 # Node / Angular
 node_modules/
